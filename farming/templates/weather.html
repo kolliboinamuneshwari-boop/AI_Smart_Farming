@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather - AI Smart Farming</title>
+    <style>
+        body { font-family: Arial; background: #eef7ee; margin: 0; text-align: center; }
+        header { background: #145c32; color: white; padding: 25px; }
+        .container { background: white; max-width: 450px; margin: 50px auto; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px #bbb; }
+        input, button { width: 90%; padding: 12px; margin: 12px 0; border-radius: 6px; }
+        button { background: #145c32; color: white; border: none; cursor: pointer; }
+        .info { background: #e0f2e5; padding: 15px; border-radius: 8px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI Smart Farming</h1>
+    <h2>Weather Information</h2>
+</header>
+
+<div class="container">
+    <h2>🌤️ Check Your City Weather</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div id="result" class="info" style="display:none;"></div>
+</div>
+
+{% include 'language.html' %}
+
+<script>
+async function getWeather() {
+    const city = document.getElementById("city").value.trim();
+    const result = document.getElementById("result");
+
+    if (!city) {
+        alert("Please enter a city name");
+        return;
+    }
+
+    result.style.display = "block";
+    result.innerHTML = "Loading weather...";
+
+    try {
+        const response = await fetch(
+            "https://wttr.in/" + encodeURIComponent(city) + "?format=j1"
+        );
+
+        if (!response.ok) throw new Error("Weather unavailable");
+
+        const data = await response.json();
+        const current = data.current_condition[0];
+
+        result.innerHTML = `
+            <h3>Weather in ${city}</h3>
+            <p>🌡️ Temperature: ${current.temp_C} °C</p>
+            <p>☁️ Condition: ${current.weatherDesc[0].value}</p>
+            <p>💧 Humidity: ${current.humidity}%</p>
+            <p>💨 Wind: ${current.windspeedKmph} km/h</p>
+        `;
+    } catch (error) {
+        result.innerHTML = "Weather data unavailable. Please try again later.";
+    }
+}
+</script>
+
+</body>
+</html>

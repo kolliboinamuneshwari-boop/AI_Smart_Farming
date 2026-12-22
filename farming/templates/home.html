@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Farming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f0f7f1;
+            color: #23452c;
+        }
+        header {
+            background: #145c32;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        nav {
+            background: #267343;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(120deg, #d9f5dc, #eff9e9);
+        }
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        .hero button {
+            background: #145c32;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .features {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+        .card h3 {
+            margin-bottom: 12px;
+            color: #145c32;
+        }
+        footer {
+            background: #145c32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI SMART FARMING</h1>
+    <p>Smart Technology for Better Agriculture</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+</nav>
+
+<section class="hero">
+    <h2>Welcome to AI Smart Farming</h2>
+    <p>Empowering Farmers with Artificial Intelligence</p>
+    <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+        Explore Features
+    </button>
+</section>
+
+<section class="features" id="features">
+    <h2>Our Smart Farming Features</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🌾 Crop Recommendation</h3>
+            <p>Find suitable crops based on soil conditions.</p>
+        </div>
+        <div class="card">
+            <h3>🌤 Weather Information</h3>
+            <p>Get useful weather information for farming.</p>
+        </div>
+        <div class="card">
+            <h3>🍃 Disease Detection</h3>
+            <p>Identify possible plant diseases.</p>
+        </div>
+        <div class="card">
+            <h3>🧪 Fertilizer Advice</h3>
+            <p>Get fertilizer recommendations.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 AI Smart Farming | Smart Agriculture</p>
+</footer>
+
+</body>
+</html>

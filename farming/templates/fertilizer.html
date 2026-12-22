@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fertilizer Recommendation</title>
+    <style>
+        body { font-family: Arial; background: #eef7ee; text-align: center; margin: 0; }
+        header { background: #145c32; color: white; padding: 25px; }
+        .container { background: white; width: 400px; max-width: 85%; margin: 50px auto; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px #bbb; }
+        select, button { width: 100%; padding: 12px; margin: 12px 0; border-radius: 6px; }
+        button { background: #145c32; color: white; border: none; cursor: pointer; }
+        .result { background: #e0f2e5; padding: 15px; margin-top: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI Smart Farming</h1>
+    <h2>Fertilizer Recommendation</h2>
+</header>
+
+<div class="container">
+    <h2>Select Crop Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Crop</label>
+        <select name="crop" required>
+            <option value="">Select Crop</option>
+            <option value="Rice">Rice</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Groundnut">Groundnut</option>
+            <option value="Maize">Maize</option>
+        </select>
+
+        <label>Soil Type</label>
+        <select name="soil" required>
+            <option value="">Select Soil</option>
+            <option value="Black Soil">Black Soil</option>
+            <option value="Red Soil">Red Soil</option>
+            <option value="Alluvial Soil">Alluvial Soil</option>
+            <option value="Sandy Soil">Sandy Soil</option>
+        </select>
+
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Suggested Fertilizer 🌾</h3>
+        <p>{{ recommendation }}</p>
+        <p>Crop: {{ crop }}</p>
+        <p>Soil: {{ soil }}</p>
+        <small>General suggestion only. Confirm fertilizer choice and dosage with a local agricultural expert and soil test.</small>
+    </div>
+    {% endif %}
+</div>
+
+{% include 'language.html' %}
+
+</body>
+</html>
+command

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farm Robot Assistant</title>
+    <style>
+        body { font-family: Arial; background: #eef7ee; margin: 0; text-align: center; }
+        header { background: #145c32; color: white; padding: 25px; }
+        .container { background: white; max-width: 550px; margin: 40px auto; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px #bbb; }
+        button { padding: 12px 20px; margin: 10px; border: none; border-radius: 6px; background: #145c32; color: white; cursor: pointer; }
+        .status { background: #e0f2e5; padding: 15px; border-radius: 8px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🤖 AI Smart Farming</h1>
+    <h2>Farm Robot Assistant</h2>
+</header>
+
+<div class="container">
+    <h2>Robot Control Panel</h2>
+    <p>Use this demo panel to explore farm robot commands.</p>
+
+    <button onclick="showStatus('Forward')">⬆ Forward</button>
+    <button onclick="showStatus('Backward')">⬇ Backward</button>
+    <button onclick="showStatus('Left')">⬅ Left</button>
+    <button onclick="showStatus('Right')">➡ Right</button>
+    <button onclick="showStatus('Stop')">⏹ Stop</button>
+
+    <div class="status">
+        <h3>Robot Status</h3>
+        <p id="status">Robot is in demo mode.</p>
+    </div>
+
+    <p><small>Note: These are simulated commands. No physical robot is connected.</small></p>
+</div>
+
+{% include 'language.html' %}
+
+<script>
+function showStatus(command) {
+    document.getElementById("status").innerText =
+        "Selected Command: " + command + " (Demo Only)";
+}
+</script>
+
+</body>
+</html>

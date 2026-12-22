@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Registration</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial; }
+        body { margin: 0; background: #eef7ee; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: white; width: 380px; max-width: 90%; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px #bbb; text-align: center; }
+        h1 { color: #145c32; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 7px; }
+        button { width: 100%; padding: 12px; background: #145c32; color: white; border: none; border-radius: 7px; cursor: pointer; }
+        a { color: #145c32; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>🌱 Smart Farming</h1>
+    <h2>Farmer Registration</h2>
+
+    <form method="POST" action="/register/">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Create Username" required>
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Create Password" required>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already registered? <a href="/login/">Login</a></p>
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>

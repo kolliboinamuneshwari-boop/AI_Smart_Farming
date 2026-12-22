@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation - AI Smart Farming</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef7ee;
+            text-align: center;
+            margin: 0;
+        }
+        header {
+            background: #145c32;
+            color: white;
+            padding: 25px;
+        }
+        .container {
+            background: white;
+            width: 400px;
+            max-width: 85%;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #bbb;
+        }
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+        button {
+            background: #145c32;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            background: #e0f2e5;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI Smart Farming</h1>
+    <h2>Crop Recommendation</h2>
+</header>
+
+<div class="container">
+    <h2>Select Farming Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Soil Type</label>
+        <select name="soil_type" required>
+            <option value="">Select Soil</option>
+            <option value="Black Soil">Black Soil</option>
+            <option value="Red Soil">Red Soil</option>
+            <option value="Alluvial Soil">Alluvial Soil</option>
+            <option value="Sandy Soil">Sandy Soil</option>
+        </select>
+
+        <label>Season</label>
+        <select name="season" required>
+            <option value="">Select Season</option>
+            <option value="Kharif">Kharif</option>
+            <option value="Rabi">Rabi</option>
+            <option value="Summer">Summer</option>
+        </select>
+
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Recommended Crops 🌾</h3>
+        <p>{{ recommendation }}</p>
+        <p>Soil: {{ soil_type }}</p>
+        <p>Season: {{ season }}</p>
+    </div>
+    {% endif %}
+</div>
+
+{% include 'language.html' %}
+
+</body>
+</html>

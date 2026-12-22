@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Login - AI Smart Farming</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; font-family: Arial; }
+        body {
+            margin: 0;
+            background: #eef7ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-box {
+            background: white;
+            width: 350px;
+            max-width: 90%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #bbb;
+            text-align: center;
+        }
+        h1 { color: #145c32; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #145c32;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        a { color: #145c32; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>🌱 Smart Farming</h1>
+    <h2>Farmer Login</h2>
+
+    <form method="POST" action="/login/">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New Farmer? <a href="/register/">Create Account</a></p>
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>

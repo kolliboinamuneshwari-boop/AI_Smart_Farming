@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Farming Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+        body { background: #f0f7f1; color: #26382b; }
+
+        header {
+            background: #145c32;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        nav {
+            background: #0d4325;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover { color: #a8e6b5; }
+
+        .welcome {
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .welcome h2 { color: #145c32; margin-bottom: 12px; }
+
+        .welcome p { color: #526357; }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #d5e2d7;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card .emoji { font-size: 38px; }
+
+        .card h3 { color: #145c32; margin: 15px 0; }
+
+        .card p { color: #647568; margin-bottom: 18px; }
+
+        .card a {
+            display: inline-block;
+            background: #145c32;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .card a:hover { background: #0d4325; }
+
+        footer {
+            background: #145c32;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 AI SMART FARMING</h1>
+    <p>Smart Technology for Better Agriculture</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/monitoring/">Monitoring</a>
+    <a href="/robot/">Robot</a>
+    <a href="/logout/">Logout</a>
+</nav>
+
+<section class="welcome">
+    <h2>Welcome to Smart Farming Dashboard</h2>
+    <p>Explore smart agricultural tools and make better farming decisions.</p>
+</section>
+
+<div class="container">
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌾</div>
+            <h3>Crop Recommendation</h3>
+            <p>Get crop suggestions based on soil type.</p>
+            <a href="/crop/">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌤️</div>
+            <h3>Weather Information</h3>
+            <p>Check weather information for your city.</p>
+            <a href="/weather/">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧪</div>
+            <h3>Fertilizer Recommendation</h3>
+            <p>View general fertilizer suggestions for crops.</p>
+            <a href="/fertilizer/">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍃</div>
+            <h3>Plant Health Check</h3>
+            <p>Check possible plant problems from symptoms.</p>
+            <a href="/disease/">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Farm Monitoring</h3>
+            <p>View available farm sensor readings.</p>
+            <a href="/monitoring/">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🤖</div>
+            <h3>Farm Robot</h3>
+            <p>Explore the robot command demo.</p>
+            <a href="/robot/">Explore</a>
+        </div>
+
+    </div>
+</div>
+
+{% include 'language.html' %}
+
+<footer>
+    <p>© 2026 AI Smart Farming | Smart Agriculture for a Better Future</p>
+</footer>
+
+</body>
+</html>
+<

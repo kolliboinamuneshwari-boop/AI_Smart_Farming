@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Disease Detection</title>
+    <style>
+        body { font-family: Arial; background: #eef7ee; text-align: center; margin: 0; }
+        header { background: #145c32; color: white; padding: 25px; }
+        .container { background: white; width: 420px; max-width: 85%; margin: 50px auto; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px #bbb; }
+        select, button { width: 100%; padding: 12px; margin: 12px 0; border-radius: 6px; }
+        button { background: #145c32; color: white; border: none; cursor: pointer; }
+        .result { background: #e0f2e5; padding: 15px; margin-top: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI Smart Farming</h1>
+    <h2>Plant Health Check</h2>
+</header>
+
+<div class="container">
+    <h2>Check Plant Symptoms</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Crop</label>
+        <select name="crop" required>
+            <option value="">Select Crop</option>
+            <option value="Rice">Rice</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Groundnut">Groundnut</option>
+            <option value="Maize">Maize</option>
+        </select>
+
+        <label>Plant Problem</label>
+        <select name="problem" required>
+            <option value="">Select Problem</option>
+            <option value="Yellow Leaves">Yellow Leaves</option>
+            <option value="Brown Spots">Brown Spots</option>
+            <option value="Holes in Leaves">Holes in Leaves</option>
+            <option value="Wilting">Wilting</option>
+        </select>
+
+        <button type="submit">Check Plant Health</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Plant Health Result 🌿</h3>
+        <p>{{ recommendation }}</p>
+        <p>Crop: {{ crop }}</p>
+        <p>Observed symptom: {{ problem }}</p>
+        <small>This is a preliminary symptom check, not a confirmed diagnosis. Consult an agricultural expert for confirmation.</small>
+    </div>
+    {% endif %}
+</div>
+
+{% include 'language.html' %}
+
+</body>
+</html>
+code .\farming\templates\weather.html

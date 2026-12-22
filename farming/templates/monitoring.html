@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farm Monitoring Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #eef7ee; margin: 0; text-align: center; }
+        header { background: #145c32; color: white; padding: 25px; }
+        .container { max-width: 750px; margin: 35px auto; padding: 20px; }
+        .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .card { background: white; width: 180px; padding: 22px; border-radius: 12px; box-shadow: 0 3px 10px #bbb; }
+        .value { font-size: 25px; color: #145c32; font-weight: bold; }
+        .note { background: white; padding: 15px; margin-top: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 AI Smart Farming</h1>
+    <h2>Farm Monitoring Dashboard</h2>
+</header>
+
+<div class="container">
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌡️ Temperature</h3>
+            <p class="value">
+                {% if sensor_data %}{{ sensor_data.temperature }} °C{% else %}--{% endif %}
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Soil Moisture</h3>
+            <p class="value">
+                {% if sensor_data %}{{ sensor_data.soil_moisture }}{% else %}--{% endif %}
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌿 Humidity</h3>
+            <p class="value">
+                {% if sensor_data %}{{ sensor_data.humidity }} %{% else %}--{% endif %}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="note">
+        {% if sensor_data %}
+            <h3><span style="color:green;">●</span> Sensor data available</h3>
+            <p>Last updated: {{ sensor_data.created_at }}</p>
+        {% else %}
+            <h3>Waiting for sensor data...</h3>
+            <p>No sensor readings are available yet.</p>
+        {% endif %}
+        <p><small>Live readings require connected and configured sensors.</small></p>
+    </div>
+</div>
+
+{% include 'language.html' %}
+
+</body>
+</html>
