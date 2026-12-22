@@ -1,3 +1,4 @@
+import os
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
     "django-insecure-local-development-key-change-before-deploy"
